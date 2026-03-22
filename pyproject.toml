@@ -1,0 +1,17 @@
+[project]
+name = "easy-video2text"
+version = "0.1.0"
+description = "Easy Video2Text: turn web video URLs into plain text transcripts using local Whisper."
+authors = [{ name = "Youliang" }]
+requires-python = ">=3.9"
+dependencies = [
+    "yt-dlp",
+    "openai-whisper",
+]
+
+[project.scripts]
+easy-video2text = "cli:main"
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
