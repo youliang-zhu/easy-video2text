@@ -1,0 +1,8 @@
+name: Question
+description: Ask a question about easy-video2text
+body:
+  - type: textarea
+    id: question
+    label: Your question
+    validations:
+      required: true

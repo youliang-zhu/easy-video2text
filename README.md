@@ -1,40 +1,97 @@
 # easy-video2text
 
-一个简单的命令行工具：给你一个视频网站链接（比如 B 站），用本地 Whisper 模型帮你转成纯文字。
+Easy Video2Text: turn web video URLs into plain text transcripts using local Whisper.
 
-## 功能概览（v0.1）
+Easy Video2Text is a small command-line tool that takes a web video URL (currently focused on Bilibili) and produces a plain-text transcript using a local OpenAI Whisper model.
 
-- 输入：B 站等网页视频链接
-- 处理：
-  - 使用 `yt-dlp` 下载音频
-  - 使用本地开源 `openai-whisper` 模型转写
-- 输出：
-  - 终端直接打印完整文字稿，或
-  - 保存到指定的 `.txt` 文件
+## Features
 
-## 安装依赖
+- Fetch audio from web video URLs (Bilibili via yt-dlp)
+- Transcribe audio locally using `openai-whisper`
+- Simple CLI interface with model/device selection
+- Output to stdout or save to a text file
 
-确保你有 Python 3.9+。
+## Installation
 
-```bash
-pip install yt-dlp openai-whisper
-```
+### Prerequisites
 
-（以后可以通过 `pip install easy-video2text` 安装，这里先本地开发为主。）
+- Python 3.12+ (recommended)
+- `ffmpeg` installed and available on your PATH
 
-## 使用示例
-
-在项目根目录下运行：
+On Debian/Ubuntu:
 
 ```bash
-python cli.py "https://www.bilibili.com/video/xxxx" -o out.txt
+sudo apt-get update
+sudo apt-get install -y ffmpeg
 ```
 
-或者等你安装成命令行工具之后：
+### Install with pip
+
+From the project root (for local development):
 
 ```bash
-easy-video2text "https://www.bilibili.com/video/xxxx" -o out.txt
+pip install -e .
 ```
 
-- 不加 `-o` 时会直接在终端打印文字
-- 未来会逐步加入小红书等其他平台的支持
+## Usage
+
+After installation, from the project root you can run:
+
+```bash
+python cli.py "https://www.bilibili.com/video/BV1j7AFzQEuS" --output output.txt
+```
+
+Command-line options:
+
+```text
+usage: easy-video2text [-h] [--model MODEL] [--device DEVICE]
+                       [--output OUTPUT]
+                       url
+
+Easy Video2Text - from web video URL (Bilibili, etc.) to plain text
+transcript.
+
+positional arguments:
+  url                   Video page URL (e.g. Bilibili link)
+
+options:
+  -h, --help            show this help message and exit
+  --model MODEL         Whisper model name (default: small)
+  --device DEVICE       Device for Whisper (e.g. cuda, cpu)
+  --output OUTPUT, -o OUTPUT
+                        Save transcript to file
+```
+
+### Examples
+
+Transcribe a Bilibili video and print to stdout:
+
+```bash
+python cli.py "https://www.bilibili.com/video/BV1xx411c7mD"
+```
+
+Transcribe and save to file:
+
+```bash
+python cli.py "https://www.bilibili.com/video/BV1j7AFzQEuS" --output BV1j7AFzQEuS.txt
+```
+
+## Development
+
+Clone the repository and create a virtual environment:
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -e .
+```
+
+Run the CLI against test URLs as shown above.
+
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+
+## License
+
+This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.

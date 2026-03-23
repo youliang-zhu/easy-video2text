@@ -1,0 +1,14 @@
+name: Feature Request
+description: Suggest an idea for easy-video2text
+body:
+  - type: textarea
+    id: description
+    label: Describe the feature
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    label: Why is this feature important to you?
+  - type: textarea
+    id: alternatives
+    label: Alternatives you've considered

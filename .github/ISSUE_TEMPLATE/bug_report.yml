@@ -1,0 +1,17 @@
+name: Bug Report
+description: Report a bug in easy-video2text
+body:
+  - type: textarea
+    id: description
+    label: Describe the bug
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    label: Steps to reproduce
+  - type: textarea
+    id: expected
+    label: Expected behavior
+  - type: textarea
+    id: environment
+    label: Environment (OS, Python version, etc.)
